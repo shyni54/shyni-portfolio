@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shyni Syed | Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --blue-deep:#0a2463;
+      --blue-mid:#1e5fb3;
+      --blue-bright:#2d7dd2;
+      --blue-light:#e8f1fb;
+      --blue-accent:#5ba4f5;
+      --white:#ffffff;
+      --off-white:#f7f9fd;
+      --text-dark:#0d1b2a;
+      --text-mid:#3a4a5c;
+      --text-soft:#6a7d94;
+      --border:#d0e0f5;
+      --shadow:0 8px 40px rgba(10,36,99,0.10);
+      --shadow-card:0 4px 24px rgba(10,36,99,0.08);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'DM Sans',sans-serif;
+      background:var(--white);
+      color:var(--text-dark);
+      overflow-x:hidden;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      z-index:1000;
+      background:rgba(255,255,255,0.95);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid var(--border);
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 6%;
+    }
+
+    .nav-logo{
+      text-decoration:none;
+      font-family:'Playfair Display',serif;
+      font-size:1.6rem;
+      color:var(--blue-deep);
+      font-weight:700;
+    }
+
+    .nav-logo span{
+      color:var(--blue-bright);
+    }
+
+    .nav-links{
+      list-style:none;
+      display:flex;
+      gap:2rem;
+    }
+
+    .nav-links a{
+      text-decoration:none;
+      color:var(--text-mid);
+      font-weight:500;
+      position:relative;
+      transition:0.3s;
+    }
+
+    .nav-links a:hover{
+      color:var(--blue-bright);
+    }
+
+    .nav-links a::after{
+      content:'';
+      position:absolute;
+      left:0;
+      bottom:-5px;
+      width:0;
+      height:2px;
+      background:var(--blue-bright);
+      transition:0.3s;
+    }
+
+    .nav-links a:hover::after{
+      width:100%;
+    }
+
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      cursor:pointer;
+      gap:5px;
+    }
+
+    .hamburger span{
+      width:25px;
+      height:3px;
+      background:var(--blue-deep);
+      border-radius:5px;
+    }
+
+    /* HERO */
+
+    #hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:120px 6%;
+      background:linear-gradient(135deg,var(--off-white),var(--blue-light));
+      position:relative;
+      overflow:hidden;
+    }
+
+    #hero::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      background:rgba(45,125,210,0.08);
+      top:-100px;
+      right:-100px;
+    }
+
+    .hero-content{
+      max-width:700px;
+      z-index:1;
+    }
+
+    .hero-badge{
+      display:inline-block;
+      padding:0.4rem 1rem;
+      border-radius:50px;
+      background:var(--blue-light);
+      color:var(--blue-mid);
+      border:1px solid var(--border);
+      font-size:0.85rem;
+      font-weight:600;
+      margin-bottom:1.5rem;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      line-height:1.1;
+      font-family:'Playfair Display',serif;
+      color:var(--blue-deep);
+      margin-bottom:1rem;
+    }
+
+    .hero-content h1 span{
+      color:var(--blue-bright);
+    }
+
+    .hero-role{
+      font-size:1.2rem;
+      color:var(--blue-mid);
+      font-weight:600;
+      margin-bottom:1rem;
+    }
+
+    .hero-intro{
+      font-size:1.05rem;
+      line-height:1.8;
+      color:var(--text-mid);
+      margin-bottom:2rem;
+      max-width:600px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      padding:0.9rem 2rem;
+      border-radius:8px;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      background:var(--blue-deep);
+      color:white;
+    }
+
+    .btn-primary:hover{
+      background:var(--blue-mid);
+      transform:translateY(-3px);
+    }
+
+    .btn-secondary{
+      border:2px solid var(--blue-deep);
+      color:var(--blue-deep);
+    }
+
+    .btn-secondary:hover{
+      background:var(--blue-deep);
+      color:white;
+    }
+
+    /* SECTION */
+
+    section{
+      padding:90px 6%;
+    }
+
+    .section-label{
+      color:var(--blue-bright);
+      font-size:0.8rem;
+      letter-spacing:2px;
+      font-weight:700;
+      text-transform:uppercase;
+      margin-bottom:0.5rem;
+    }
+
+    .section-title{
+      font-size:2.5rem;
+      color:var(--blue-deep);
+      font-family:'Playfair Display',serif;
+      margin-bottom:1rem;
+    }
+
+    .section-divider{
+      width:60px;
+      height:4px;
+      background:var(--blue-bright);
+      margin-bottom:3rem;
+      border-radius:5px;
+    }
+
+    /* ABOUT */
+
+    .about-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4rem;
+      align-items:center;
+    }
+
+    .about-visual{
+      display:flex;
+      justify-content:center;
+    }
+
+    .about-circle{
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      background:linear-gradient(135deg,var(--blue-bright),var(--blue-deep));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:5rem;
+      font-family:'Playfair Display',serif;
+      position:relative;
+    }
+
+    .about-stat{
+      position:absolute;
+      background:white;
+      padding:0.7rem 1rem;
+      border-radius:10px;
+      box-shadow:var(--shadow-card);
+      font-size:0.85rem;
+      font-weight:600;
+      color:var(--blue-deep);
+    }
+
+    .top-right{
+      top:10px;
+      right:-20px;
+    }
+
+    .bottom-left{
+      bottom:10px;
+      left:-20px;
+    }
+
+    .about-text p{
+      margin-bottom:1.2rem;
+      line-height:1.9;
+      color:var(--text-mid);
+    }
+
+    .highlights{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.7rem;
+      margin-top:1.5rem;
+    }
+
+    .chip{
+      padding:0.4rem 1rem;
+      background:var(--blue-light);
+      border-radius:50px;
+      font-size:0.85rem;
+      font-weight:600;
+      color:var(--blue-deep);
+    }
+
+    /* SKILLS */
+
+    #skills{
+      background:var(--off-white);
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+      gap:1.5rem;
+    }
+
+    .skill-card{
+      background:white;
+      padding:1.5rem;
+      border-radius:15px;
+      text-align:center;
+      border:1px solid var(--border);
+      transition:0.3s;
+    }
+
+    .skill-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-card);
+    }
+
+    .skill-icon{
+      font-size:2rem;
+      margin-bottom:0.8rem;
+    }
+
+    .skill-name{
+      font-weight:700;
+      margin-bottom:0.3rem;
+    }
+
+    .skill-cat{
+      font-size:0.8rem;
+      color:var(--text-soft);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:2rem;
+    }
+
+    .project-card{
+      background:white;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:2rem;
+      transition:0.3s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .project-card:hover{
+      transform:translateY(-6px);
+      box-shadow:var(--shadow);
+    }
+
+    .project-card::before{
+      content:'';
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:4px;
+      background:linear-gradient(to right,var(--blue-deep),var(--blue-bright));
+    }
+
+    .project-emoji{
+      font-size:2.5rem;
+      margin-bottom:1rem;
+      display:block;
+    }
+
+    .project-card h3{
+      color:var(--blue-deep);
+      margin-bottom:1rem;
+      font-family:'Playfair Display',serif;
+    }
+
+    .project-card p{
+      line-height:1.8;
+      color:var(--text-mid);
+      margin-bottom:1.3rem;
+    }
+
+    .tech-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:0.5rem;
+    }
+
+    .tag{
+      background:var(--blue-light);
+      color:var(--blue-mid);
+      padding:0.3rem 0.8rem;
+      border-radius:50px;
+      font-size:0.75rem;
+      font-weight:600;
+    }
+
+    /* CERTIFICATIONS */
+
+    #certifications{
+      background:var(--off-white);
+    }
+
+    .cert-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:1.5rem;
+    }
+
+    .cert-card{
+      background:white;
+      border-radius:15px;
+      padding:1.5rem;
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      border:1px solid var(--border);
+      transition:0.3s;
+    }
+
+    .cert-card:hover{
+      transform:translateY(-5px);
+      box-shadow:var(--shadow-card);
+    }
+
+    .cert-icon{
+      width:55px;
+      height:55px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg,var(--blue-deep),var(--blue-bright));
+      color:white;
+      font-size:1.5rem;
+    }
+
+    .cert-info h4{
+      margin-bottom:0.3rem;
+      color:var(--blue-deep);
+    }
+
+    .cert-info span{
+      color:var(--text-soft);
+      font-size:0.85rem;
+    }
+
+    /* CONTACT */
+
+    #contact{
+      background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));
+      color:white;
+      text-align:center;
+    }
+
+    #contact .section-title{
+      color:white;
+    }
+
+    #contact .section-divider{
+      margin:0 auto 2rem;
+    }
+
+    .contact-sub{
+      margin-bottom:2rem;
+      color:rgba(255,255,255,0.8);
+    }
+
+    .contact-links{
+      display:flex;
+      justify-content:center;
+      gap:1rem;
+      flex-wrap:wrap;
+    }
+
+    .contact-btn{
+      text-decoration:none;
+      color:white;
+      border:1px solid rgba(255,255,255,0.3);
+      padding:0.9rem 1.5rem;
+      border-radius:10px;
+      transition:0.3s;
+      display:flex;
+      align-items:center;
+      gap:0.6rem;
+      background:rgba(255,255,255,0.1);
+    }
+
+    .contact-btn:hover{
+      transform:translateY(-4px);
+      background:rgba(255,255,255,0.2);
+    }
+
+    footer{
+      background:var(--blue-deep);
+      text-align:center;
+      padding:1.3rem;
+      color:rgba(255,255,255,0.6);
+      font-size:0.85rem;
+    }
+
+    /* MOBILE */
+
+    @media(max-width:768px){
+
+      .nav-links{
+        position:absolute;
+        top:70px;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        padding:2rem;
+        display:none;
+      }
+
+      .nav-links.active{
+        display:flex;
+      }
+
+      .hamburger{
+        display:flex;
+      }
+
+      .hero-content h1{
+        font-size:2.8rem;
+      }
+
+      .about-grid{
+        grid-template-columns:1fr;
+      }
+
+      .about-visual{
+        display:none;
+      }
+
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+  <a href="#hero" class="nav-logo">Shyni<span>.</span></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#internships">Internships</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+</nav>
+
+<!-- HERO -->
+
+<section id="hero">
+
+  <div class="hero-content">
+
+    <div class="hero-badge">
+      Open to Internships & Opportunities
+    </div>
+
+    <h1>
+      Hi, I'm <span>Shyni Syed</span>
+    </h1>
+
+    <p class="hero-role">
+      Software Engineer Aspirant · AI & Cloud Enthusiast · AWS Certified
+    </p>
+
+    <p class="hero-intro">
+      Detail-oriented Information Technology student with strong foundations in Data Structures, Algorithms, Object-Oriented Programming, and scalable software development. Passionate about AI, Cloud Computing, and Software Engineering.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a href="#projects" class="btn btn-primary">
+        View Projects
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+  <div class="section-label">About Me</div>
+
+  <h2 class="section-title">Who I Am</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="about-grid">
+
+    <div class="about-visual">
+
+      <div class="about-circle">
+
+        SS
+
+        <div class="about-stat top-right">
+          🎓 CGPA 9.40
+        </div>
+
+        <div class="about-stat bottom-left">
+          ☁️ AWS Certified
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="about-text">
+
+      <p>
+        I'm currently pursuing B.Tech in Information Technology at Velagapudi Ramakrishna Siddhartha Engineering College with a CGPA of <strong>9.40</strong>.
+      </p>
+
+      <p>
+        I have strong foundations in Data Structures, Algorithms, Object-Oriented Programming, DBMS, and Operating Systems. I enjoy solving real-world problems through software development and AI-based solutions.
+      </p>
+
+      <p>
+        I have worked on projects involving Computer Vision, IoT, Web Development, and Cloud technologies. My interests include Software Engineering, Artificial Intelligence, Data Engineering, and scalable application development.
+      </p>
+
+      <div class="highlights">
+
+        <div class="chip">Data Structures</div>
+        <div class="chip">Algorithms</div>
+        <div class="chip">OOP</div>
+       
+        <div class="chip">Machine Learning</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+  <div class="section-label">Technical Skills</div>
+
+  <h2 class="section-title">What I Work With</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="skills-grid">
+
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">C</div>
+      <div class="skill-cat">Programming</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-cat">Programming</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-cat">Programming</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-cat">Web</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS</div>
+      <div class="skill-cat">Web</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🟨</div>
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-cat">Web</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">SQL</div>
+      <div class="skill-cat">Database</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🧩</div>
+      <div class="skill-name">DSA</div>
+      <div class="skill-cat">Core Concepts</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🏗️</div>
+      <div class="skill-name">OOP</div>
+      <div class="skill-cat">Core Concepts</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-name">OS</div>
+      <div class="skill-cat">Core Concepts</div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-name">Git</div>
+      <div class="skill-cat">Tools</div>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+  <div class="section-label">Projects</div>
+
+  <h2 class="section-title">What I've Built</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+
+      <span class="project-emoji">🧠</span>
+
+      <h3>Fall Detection System using YOLOv8</h3>
+
+      <p>
+        Developed a real-time fall detection system using YOLOv8 and Computer Vision techniques to improve elderly safety monitoring and emergency response systems.
+      </p>
+
+      <div class="tech-tags">
+        <div class="tag">YOLOv8</div>
+        <div class="tag">Python</div>
+        <div class="tag">Computer Vision</div>
+      </div>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">🎓</span>
+
+      <h3>Career Guidance Website</h3>
+
+      <p>
+        Developed a responsive web platform that helps students explore career paths, required skills, and learning roadmaps using HTML, CSS, and JavaScript.
+      </p>
+
+      <div class="tech-tags">
+        <div class="tag">HTML</div>
+        <div class="tag">CSS</div>
+        <div class="tag">JavaScript</div>
+      </div>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">🌱</span>
+
+      <h3>Soil Moisture Monitoring System</h3>
+
+      <p>
+        Built an IoT-based automated irrigation system using soil moisture sensors to improve water efficiency and smart farming practices.
+      </p>
+
+      <div class="tech-tags">
+        <div class="tag">IoT</div>
+        <div class="tag">Sensors</div>
+        <div class="tag">Embedded Systems</div>
+      </div>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">⏰</span>
+
+      <h3>Digital Clock Web Application</h3>
+
+      <p>
+        Designed a responsive digital clock web application with real-time updates using JavaScript DOM manipulation and modern UI styling.
+      </p>
+
+      <div class="tech-tags">
+        <div class="tag">HTML</div>
+        <div class="tag">CSS</div>
+        <div class="tag">JavaScript</div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INTERNSHIPS -->
+
+<section id="internships">
+
+  <div class="section-label">Internships</div>
+
+  <h2 class="section-title">Industry Experience</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="projects-grid">
+
+    <div class="project-card">
+
+      <span class="project-emoji">☁️</span>
+
+      <h3>AWS Generative AI Internship</h3>
+
+      <p>
+        Learned Generative AI concepts, Large Language Models, and AI applications using AWS cloud services through EduSkills-AICTE.
+      </p>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">📊</span>
+
+      <h3>AWS Data Engineering Internship</h3>
+
+      <p>
+        Worked on cloud-based data engineering concepts including data pipelines, processing, and AWS tools.
+      </p>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">🤖</span>
+
+      <h3>Google AI-ML Internship</h3>
+
+      <p>
+        Learned machine learning workflows including preprocessing, model training, and evaluation techniques.
+      </p>
+
+    </div>
+
+    <div class="project-card">
+
+      <span class="project-emoji">🌐</span>
+
+      <h3>EISystems Web Development Internship</h3>
+
+      <p>
+        Worked on frontend web development using JavaScript and improved user interaction through responsive interfaces.
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ACHIEVEMENTS -->
+
+<section id="achievements">
+
+  <div class="section-label">Achievements</div>
+
+  <h2 class="section-title">Highlights</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="cert-grid">
+
+    <div class="cert-card">
+
+      <div class="cert-icon">🏆</div>
+
+      <div class="cert-info">
+        <h4>Gold Badge in CodeChef</h4>
+      </div>
+
+    </div>
+
+    <div class="cert-card">
+
+      <div class="cert-icon">🚀</div>
+
+      <div class="cert-info">
+        <h4>Google Arcade Facilitator 2025</h4>
+      </div>
+
+    </div>
+
+<div class="cert-card">
+
+  <div class="cert-icon">🥈</div>
+
+  <div class="cert-info">
+    <h4>2nd Prize - AI Quest Competition</h4>
+    <span>
+      Won second prize in AI Quest conducted at our college for generating a unique and innovative website using multiple AI tools.
+    </span>
+  </div>
+
+</div>
+<div class="cert-card">
+
+  <div class="cert-icon">🤖</div>
+
+  <div class="cert-info">
+    <h4>Gen AI Exchange Hackathon Participant</h4>
+    <span>
+      Participated in the Gen AI Exchange Hackathon, collaborating on innovative AI-driven solutions and exploring practical applications of Generative AI technologies.
+    </span>
+  </div>
+
+</div>
+
+  </div>
+
+</section>
+<!-- CODING PROFILES -->
+
+<section id="profiles">
+
+  <div class="section-label">Coding Profiles</div>
+
+  <h2 class="section-title">Platforms I Practice On</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="cert-grid">
+
+    <!-- LeetCode -->
+
+    <a href="https://leetcode.com/u/shyni_54/"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="text-decoration:none;">
+
+      <div class="cert-card">
+
+        <div class="cert-icon">💡</div>
+
+        <div class="cert-info">
+          <h4>LeetCode</h4>
+          <span>
+            Solving Data Structures and Algorithms problems regularly to strengthen problem-solving skills.
+          </span>
+        </div>
+
+      </div>
+
+    </a>
+
+    <!-- CodeChef -->
+
+    <a href="https://www.codechef.com/users/shyni_54"
+       target="_blank"
+       rel="noopener noreferrer"
+       style="text-decoration:none;">
+
+      <div class="cert-card">
+
+        <div class="cert-icon">🏆</div>
+
+        <div class="cert-info">
+          <h4>CodeChef</h4>
+          <span>
+            Active participation in competitive programming contests and coding challenges.
+          </span>
+        </div>
+
+      </div>
+
+    </a>
+
+  </div>
+
+</section>
+<!-- CERTIFICATIONS -->
+
+<section id="certifications">
+
+  <div class="section-label">Certifications</div>
+
+  <h2 class="section-title">Credentials</h2>
+
+  <div class="section-divider"></div>
+
+  <div class="cert-grid">
+
+    <div class="cert-card">
+
+      <div class="cert-icon">☁️</div>
+
+      <div class="cert-info">
+        <h4>AWS Certified Cloud Practitioner</h4>
+        <span>Amazon Web Services</span>
+      </div>
+
+    </div>
+
+    <div class="cert-card">
+
+      <div class="cert-icon">🌐</div>
+
+      <div class="cert-info">
+        <h4>CCNA</h4>
+        <span>Cisco Networking</span>
+      </div>
+
+    </div>
+
+    <div class="cert-card">
+
+      <div class="cert-icon">🐍</div>
+
+      <div class="cert-info">
+        <h4>NPTEL Python</h4>
+        <span>The Joy of Computing using Python</span>
+      </div>
+
+    </div>
+
+    <div class="cert-card">
+
+      <div class="cert-icon">📈</div>
+
+      <div class="cert-info">
+        <h4>Foundations of R Software</h4>
+        <span>NPTEL</span>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+  <div class="section-label">Get In Touch</div>
+
+  <h2 class="section-title">Let's Connect</h2>
+
+  <div class="section-divider"></div>
+
+  <p class="contact-sub">
+    I'm currently open to internships and software engineering opportunities.
+  </p>
+
+  <div class="contact-links">
+
+    <a href="mailto:syedshyni543@gmail.com" class="contact-btn">
+      ✉️ Email
+    </a>
+
+    <a href="tel:+917386599386" class="contact-btn">
+      📞 Phone
+    </a>
+
+    <a href="https://github.com/shyni54" target="_blank" class="contact-btn">
+      💻 GitHub
+    </a>
+
+    <a href="https://www.linkedin.com/in/shyni-syed-120b9b2a2/" target="_blank" class="contact-btn">
+      🔗 LinkedIn
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 Shyni Syed · Designed with Passion & Code
+</footer>
+
+<script>
+
+  function toggleMenu(){
+    document.getElementById("navLinks").classList.toggle("active");
+  }
+
+</script>
+
+</body>
+</html>
